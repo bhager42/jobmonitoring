@@ -30,15 +30,19 @@ ENV PATH="/app/.venv/bin:$PATH" \
     DATA_DIR=/data \
     PORT=8080
 COPY --from=build /app/.venv /app/.venv
+# Apply Debian security updates released since the base image was last rebuilt (the official
+# image can lag Debian by weeks, and Grype fails CI on any fixable high/critical package).
 # Headless shell only: the full Chromium build is not needed for headless use.
 # Playwright's bundled Node.js (26+) needs libatomic before it can run `install --with-deps`.
-RUN if [ "$WITH_BROWSER" = "true" ]; then \
-      apt-get update \
-      && apt-get install -y --no-install-recommends libatomic1 \
+RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
+    && if [ "$WITH_BROWSER" = "true" ]; then \
+      apt-get install -y --no-install-recommends libatomic1 \
       && playwright install --with-deps --only-shell chromium \
-      && rm -rf /var/lib/apt/lists/* \
       && chmod -R a+rX /ms-playwright; \
-    fi
+    fi \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
 # TrueNAS SCALE's default apps user and group are 568.
 RUN groupadd -g 568 apps \
     && useradd -u 568 -g 568 -M -d /data -s /usr/sbin/nologin apps \

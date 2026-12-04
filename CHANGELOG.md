@@ -3,6 +3,14 @@
 All notable changes to Job Monitor. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Security
+- **Debian security updates are applied when the image is built**, so the image no longer waits
+  for the official Python base image to be rebuilt. This brings in zlib 1.2.13.dfsg-1+deb12u1
+  (CVE-2026-85091) and PAM 1.5.2-6+deb12u3 (CVE-2025-6020). Job Monitor doesn't use PAM, as
+  nothing in the container logs anyone in, but the vulnerable versions are no longer in the image.
+
 ## [1.0.6] - 2026-11-19
 
 ### Security

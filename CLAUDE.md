@@ -192,7 +192,10 @@ GitHub Actions uses the defaults.
 ## Decisions log
 - **Dependencies are added per phase**, not all up front. For example, Playwright, SQLAlchemy and Argon2 arrive in the phases that use them. The Dockerfile's Chromium step does nothing until `playwright` is installed.
 - **uv is installed in the build stage with `pip install uv==<pinned>`**, instead of `COPY --from=ghcr.io/astral-sh/uv`. It is just as reproducible and works where GHCR blob downloads are blocked.
-- **No `tini` / apt step in the runtime image.** The slim base already has `ca-certificates` and `tzdata`. Docker's built-in init (`init: true` in both compose files, and `--init` in CI) reaps child processes. Phase 3 will need apt anyway for `playwright install --with-deps`.
+- **No `tini` in the runtime image.** The slim base already has `ca-certificates` and `tzdata`. Docker's built-in init (`init: true` in both compose files, and `--init` in CI) reaps child processes.
+- **The runtime stage runs `apt-get upgrade`** (both variants). The official `python:*-slim-bookworm`
+  image can lag Debian security updates by weeks (zlib and PAM fixes in Dec 2026), which failed
+  Grype in CI. Upgrading at build time picks up every released Debian fix.
 - **`BASE_REGISTRY` build arg** (default `docker.io/library`) allows using a registry mirror.
 - **Starlette TestClient's httpx deprecation warning is ignored** in pytest config, because pytest treats warnings as errors. The replacement package it names hasn't been vetted yet. Revisit this when upgrading Starlette.
 - **Pyright** runs `strict` on `app/` and `standard` on `tests/`.
