@@ -195,7 +195,9 @@ GitHub Actions uses the defaults.
 - **No `tini` in the runtime image.** The slim base already has `ca-certificates` and `tzdata`. Docker's built-in init (`init: true` in both compose files, and `--init` in CI) reaps child processes.
 - **The runtime stage runs `apt-get upgrade`** (both variants). The official `python:*-slim-bookworm`
   image can lag Debian security updates by weeks (zlib and PAM fixes in Dec 2026), which failed
-  Grype in CI. Upgrading at build time picks up every released Debian fix.
+  Grype in CI. Upgrading at build time picks up every released Debian fix. CI and release builds pass
+  the date as the `APT_REFRESH` build arg; without it the GitHub Actions layer cache reused old
+  packages indefinitely (libexpat, Dec 2026).
 - **`BASE_REGISTRY` build arg** (default `docker.io/library`) allows using a registry mirror.
 - **Starlette TestClient's httpx deprecation warning is ignored** in pytest config, because pytest treats warnings as errors. The replacement package it names hasn't been vetted yet. Revisit this when upgrading Starlette.
 - **Pyright** runs `strict` on `app/` and `standard` on `tests/`.

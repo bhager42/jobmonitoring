@@ -10,6 +10,14 @@ and versions follow [Semantic Versioning](https://semver.org/).
   for the official Python base image to be rebuilt. This brings in zlib 1.2.13.dfsg-1+deb12u1
   (CVE-2026-85091) and PAM 1.5.2-6+deb12u3 (CVE-2025-6020). Job Monitor doesn't use PAM, as
   nothing in the container logs anyone in, but the vulnerable versions are no longer in the image.
+- **Debian updates are no longer held back by the build cache.** CI and release builds reused a
+  cached copy of the Debian packages, so newer fixes were missed. They now refresh at least daily,
+  which brings in libexpat 2.5.0-1+deb12u6 (CVE-2026-137992, CVE-2026-141595, CVE-2026-141596 and
+  others).
+- **Playwright 1.66.1** (full image only) replaces the Node.js 26.13.1 runtime it bundles with
+  Node.js 26.15.1, which fixes CVE-2026-143945 (critical) and several high-severity
+  vulnerabilities. Playwright uses this runtime only to drive the headless browser. The `-lite`
+  image never included it.
 
 ## [1.0.6] - 2026-11-19
 

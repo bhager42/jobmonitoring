@@ -106,11 +106,16 @@ jobs:
             org.opencontainers.image.description=Self-hosted job listing monitor for TrueNAS SCALE
             org.opencontainers.image.licenses=AGPL-3.0-or-later
             org.opencontainers.image.version=${{ needs.prepare.outputs.version }}
+      - name: Get the date (rebuilds the Debian packages layer daily)
+        id: date
+        run: echo "today=$(date -u +%F)" >> "$GITHUB_OUTPUT"
       - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
           platforms: linux/amd64
-          build-args: WITH_BROWSER=${{ matrix.with_browser }}
+          build-args: |
+            WITH_BROWSER=${{ matrix.with_browser }}
+            APT_REFRESH=${{ steps.date.outputs.today }}
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
