@@ -3,7 +3,7 @@
 All notable changes to Job Monitor. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.0.7] - 2026-12-25
 
 ### Security
 - **Debian security updates are applied when the image is built**, so the image no longer waits
@@ -144,6 +144,7 @@ First release, licensed under the GNU Affero General Public License v3.0 or late
 - **Images** `ghcr.io/bhager42/jobmonitoring` (with browser) and `-lite` (without), for linux/amd64.
 - `jobmonitor` command: `serve`, `migrate`, `reset-password`, `probe <url>`.
 
+[1.0.7]: https://github.com/bhager42/jobmonitoring/releases/tag/v1.0.7
 [1.0.6]: https://github.com/bhager42/jobmonitoring/releases/tag/v1.0.6
 [1.0.5]: https://github.com/bhager42/jobmonitoring/releases/tag/v1.0.5
 [1.0.4]: https://github.com/bhager42/jobmonitoring/releases/tag/v1.0.4
