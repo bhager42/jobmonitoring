@@ -34,7 +34,11 @@ COPY --from=build /app/.venv /app/.venv
 # image can lag Debian by weeks, and Grype fails CI on any fixable high/critical package).
 # Headless shell only: the full Chromium build is not needed for headless use.
 # Playwright's bundled Node.js (26+) needs libatomic before it can run `install --with-deps`.
-RUN apt-get update \
+# CI passes today's date as APT_REFRESH, so a cached copy of this layer is reused for at most a day
+# and can't hold back new Debian fixes.
+ARG APT_REFRESH=unset
+RUN echo "apt refresh: ${APT_REFRESH}" \
+    && apt-get update \
     && apt-get upgrade -y --no-install-recommends \
     && if [ "$WITH_BROWSER" = "true" ]; then \
       apt-get install -y --no-install-recommends libatomic1 \
