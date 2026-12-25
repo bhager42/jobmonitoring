@@ -18,6 +18,14 @@ and versions follow [Semantic Versioning](https://semver.org/).
   Node.js 26.15.1, which fixes CVE-2026-143945 (critical) and several high-severity
   vulnerabilities. Playwright uses this runtime only to drive the headless browser. The `-lite`
   image never included it.
+- **Apprise 2.4.0** includes fixes for two medium-severity advisories in its configuration-file
+  parser (GHSA-cfp4-m43r-v9q4 and GHSA-rmjg-h4cf-m74j). Job Monitor doesn't load Apprise
+  configuration files, so it wasn't exposed.
+
+### Changed
+- Updated dependencies: FastAPI 0.167.0, Uvicorn 0.56.0, uvloop 0.24.0, HTTPX 0.29.0,
+  cryptography 51.0.1, SQLAlchemy 2.1.10, Pydantic 2.14.4, pydantic-settings 2.16.4,
+  python-multipart 0.0.34, regex 2026.12.10, certifi 2026.11.20 and other small updates.
 
 ## [1.0.6] - 2026-11-19
 
