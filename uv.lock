@@ -887,7 +887,7 @@ requires-dist = [
     { name = "argon2-cffi", specifier = ">=25.1.0" },
     { name = "cryptography", specifier = ">=50.0.2" },
     { name = "fastapi" },
-    { name = "httpx", extras = ["http2"], specifier = ">=0.28.1" },
+    { name = "httpx", extras = ["http2"], specifier = ">=0.29.0" },
     { name = "jinja2", specifier = ">=3.1.6" },
     { name = "playwright", marker = "extra == 'browser'", specifier = ">=1.64.0" },
     { name = "pydantic-settings" },
